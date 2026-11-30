@@ -6,7 +6,7 @@ type Lucky<T> = Maybe<T> | null;
 export function createElement(
   component: 'payment' | 'subscription',
   attributes: Record<string, string> = {},
-  children: string = ''
+  children: string = '',
 ): PpForm {
   const attrs = Object.entries(attributes)
     .map(([name, value]) => `${name}="${value}"`)
@@ -26,7 +26,7 @@ export function getAction(element: PpForm): Lucky<string> {
 export function getInputValue(element: PpForm, name: string): Lucky<string> {
   const sr = element.shadowRoot;
   const input = sr?.querySelector<HTMLInputElement>(
-    `input[type="hidden"][name="${name}"]`
+    `input[type="hidden"][name="${name}"]`,
   );
 
   return input?.value;
@@ -35,7 +35,7 @@ export function getInputValue(element: PpForm, name: string): Lucky<string> {
 export function getInputValues(element: PpForm, name: string): Lucky<string[]> {
   const sr = element.shadowRoot;
   const inputs = sr?.querySelectorAll<HTMLInputElement>(
-    `input[type="hidden"][name="${name}"]`
+    `input[type="hidden"][name="${name}"]`,
   );
 
   return Array.from(inputs ?? []).map(input => input.value);

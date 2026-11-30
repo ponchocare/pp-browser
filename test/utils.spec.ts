@@ -91,7 +91,7 @@ describe('createInputsForField', () => {
       form,
       'person.0.hobbies',
       'reading,gaming',
-      'multiple'
+      'multiple',
     );
 
     const inputs = form.querySelectorAll('input');

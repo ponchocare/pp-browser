@@ -54,7 +54,7 @@ export function createInputsForField(
   form: HTMLFormElement,
   attributeName: string,
   attributeValue: string,
-  fieldType: 'single' | 'multiple' | 'array'
+  fieldType: 'single' | 'multiple' | 'array',
 ): void {
   let name = formatName(attributeName);
   let values = attributeValue.length > 0 ? [attributeValue] : [];

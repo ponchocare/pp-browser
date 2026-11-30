@@ -37,7 +37,7 @@ describe('PpPayment', () => {
       expect(element.checkValidity()).toBe(true);
       submit(element);
       expect(element.shadowRoot?.querySelector('div')).toBeNull();
-    }
+    },
   );
 
   it.each([['token'], ['amount'], ['metadata'], ['urn'], ['email']])(
@@ -54,7 +54,7 @@ describe('PpPayment', () => {
       expect(element.checkValidity()).toBe(false);
       submit(element);
       expect(element.shadowRoot?.querySelector('div')).not.toBeNull();
-    }
+    },
   );
 
   it('sends the form with optional line_items attributes provided', () => {
@@ -89,7 +89,7 @@ describe('PpPayment', () => {
       expect(element.checkValidity()).toBe(false);
       submit(element);
       expect(element.shadowRoot?.querySelector('div')).not.toBeNull();
-    }
+    },
   );
 
   it('shows the default button label', () => {
@@ -113,12 +113,12 @@ describe('PpPayment', () => {
   it('updates the form action when the base attribute changes', () => {
     const element = createElement('payment');
     expect(getAction(element)).toBe(
-      'https://pay.ponchopay.com/api/integration/generic/initiate'
+      'https://pay.ponchopay.com/api/integration/generic/initiate',
     );
 
     element.setAttribute('base', 'http://some.server/');
     expect(getAction(element)).toBe(
-      'http://some.server/api/integration/generic/initiate'
+      'http://some.server/api/integration/generic/initiate',
     );
   });
 
@@ -147,7 +147,7 @@ describe('PpPayment', () => {
 
       expect(getInputValue(element, name)).not.toBe(originalValue);
       expect(getInputValue(element, name)).toBe(newValue);
-    }
+    },
   );
 
   it.each([

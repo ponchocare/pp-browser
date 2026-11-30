@@ -14,7 +14,7 @@ const fields = {
       quantity: mandatory(single()),
       amount: mandatory(single()),
       description: mandatory(single()),
-    })
+    }),
   ),
 };
 

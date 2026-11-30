@@ -11,7 +11,7 @@ export abstract class PpForm extends HTMLElement {
   protected constructor(
     path: string,
     label: string,
-    fields: Record<string, Field>
+    fields: Record<string, Field>,
   ) {
     super();
     this.path = path;
@@ -61,7 +61,7 @@ export abstract class PpForm extends HTMLElement {
       form.replaceChildren();
 
       Object.entries(this.fields).forEach(([name, field]) =>
-        this.syncField(form, name, field)
+        this.syncField(form, name, field),
       );
 
       const slot = document.createElement('slot');
@@ -175,7 +175,7 @@ export abstract class PpForm extends HTMLElement {
 
   public checkArrayIsValid(attribute: string, field: Field): boolean {
     const matchingAttributes = Array.from(this.attributes).filter(attr =>
-      attr.name.startsWith(`${attribute}.`)
+      attr.name.startsWith(`${attribute}.`),
     );
 
     const indexes = matchingAttributes.map(attr => {
@@ -199,7 +199,7 @@ export abstract class PpForm extends HTMLElement {
       Object.entries(field.schema!).every(([key, subField]) => {
         const fullPath = `${attribute}.${index}.${key}`;
         return this.validateField(fullPath, subField);
-      })
+      }),
     );
   }
 
@@ -215,7 +215,7 @@ export abstract class PpForm extends HTMLElement {
         }
 
         return this.validateField(attribute, { type, required, schema });
-      }
+      },
     );
   }
 }
