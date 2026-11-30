@@ -50,7 +50,7 @@ function fakePonchoPay(): Plugin {
             endpoint: pathname,
             contentType: req.headers['content-type'] ?? null,
             fields,
-          })
+          }),
         );
       });
     },

@@ -14,7 +14,7 @@ export type Submission = {
  */
 export function sortFields(fields: Fields): Fields {
   return [...fields].sort(
-    ([a, x], [b, y]) => a.localeCompare(b) || x.localeCompare(y)
+    ([a, x], [b, y]) => a.localeCompare(b) || x.localeCompare(y),
   );
 }
 
@@ -25,12 +25,12 @@ export function sortFields(fields: Fields): Fields {
 export async function submitExample(
   page: Page,
   baseURL: string | undefined,
-  href: string
+  href: string,
 ): Promise<Submission> {
   // Nothing should leave the local server
   await page.route(
     url => new URL(url).origin !== baseURL,
-    route => route.abort()
+    route => route.abort(),
   );
 
   await page.goto('/');

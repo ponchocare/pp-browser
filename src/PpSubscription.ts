@@ -18,7 +18,7 @@ const fields = {
   'repetition.weekdays': dependant(
     'repetition.granularity',
     'weekly',
-    multiple()
+    multiple(),
   ),
   'repetition.day': dependant('repetition.granularity', 'monthly', single()),
   'ending.condition': optional(single()),
@@ -28,13 +28,12 @@ const fields = {
   'additional_one_time_payment.metadata': dependant(
     'additional_one_time_payment.amount',
     true,
-    single()
+    single(),
   ),
   'additional_one_time_payment.note': optional(single()),
   'additional_one_time_payment.expiry': optional(single()),
-  'additional_one_time_payment.constraints.minimum_card_amount': optional(
-    single()
-  ),
+  'additional_one_time_payment.constraints.minimum_card_amount':
+    optional(single()),
 };
 
 export class PpSubscription extends PpForm {
@@ -42,7 +41,7 @@ export class PpSubscription extends PpForm {
     super(
       '/api/integration/generic/subscription/redirect',
       'Subscribe with PonchoPay',
-      fields
+      fields,
     );
   }
 }

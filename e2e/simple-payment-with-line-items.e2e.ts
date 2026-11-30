@@ -8,7 +8,7 @@ test('simple-payment-with-line-items.html submits the expected data', async ({
   const received = await submitExample(
     page,
     baseURL,
-    'simple-payment-with-line-items.html'
+    'simple-payment-with-line-items.html',
   );
 
   expectSubmission(received, {

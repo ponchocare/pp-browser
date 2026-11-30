@@ -50,7 +50,7 @@ describe('PpSubscription', () => {
       expect(element.checkValidity()).toBe(true);
       submit(element);
       expect(element.shadowRoot?.querySelector('div')).toBeNull();
-    }
+    },
   );
 
   it.each([
@@ -75,7 +75,7 @@ describe('PpSubscription', () => {
       expect(element.checkValidity()).toBe(false);
       submit(element);
       expect(element.shadowRoot?.querySelector('div')).not.toBeNull();
-    }
+    },
   );
 
   it.each([
@@ -102,7 +102,7 @@ describe('PpSubscription', () => {
       expect(element.checkValidity()).toBe(false);
       submit(element);
       expect(element.shadowRoot?.querySelector('div')).not.toBeNull();
-    }
+    },
   );
 
   it('shows the default button label', () => {
@@ -126,12 +126,12 @@ describe('PpSubscription', () => {
   it('updates the form action when the base attribute changes', () => {
     const element = createElement('subscription');
     expect(getAction(element)).toBe(
-      'https://pay.ponchopay.com/api/integration/generic/subscription/redirect'
+      'https://pay.ponchopay.com/api/integration/generic/subscription/redirect',
     );
 
     element.setAttribute('base', 'http://some.server/');
     expect(getAction(element)).toBe(
-      'http://some.server/api/integration/generic/subscription/redirect'
+      'http://some.server/api/integration/generic/subscription/redirect',
     );
   });
 
@@ -167,7 +167,7 @@ describe('PpSubscription', () => {
 
       expect(getInputValue(element, name)).not.toBe(originalValue);
       expect(getInputValue(element, name)).toBe(newValue);
-    }
+    },
   );
 
   it.each([
@@ -202,7 +202,7 @@ describe('PpSubscription', () => {
 
       element.removeAttribute(attr);
       expect(getInputValue(element, name)).toBeUndefined();
-    }
+    },
   );
 
   it(`updates the 'repetition[weekdays][]' values when the 'repetition.weekdays' attribute changes`, () => {

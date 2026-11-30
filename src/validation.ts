@@ -51,7 +51,7 @@ export function optional(attribute: Field): Field {
 export function dependant(
   name: string,
   value: string | true,
-  attribute: Field
+  attribute: Field,
 ): Field {
   return { ...attribute, required: [name, value] };
 }
