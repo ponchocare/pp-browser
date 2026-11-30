@@ -44,7 +44,7 @@
     "@open-wc/eslint-config": "^13.1.0",
     "@playwright/test": "^1.65.1",
     "@rollup/plugin-terser": "^1.0.2",
-    "concurrently": "^5.3.0",
+    "concurrently": "^10.0.7",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.9",
     "jsdom": "^26.0.0",
