@@ -71,7 +71,6 @@ If you're an agent adding this package to an application:
 - Build against demo (`https://demo.ponchopay.com/`) with the integration key in an environment variable. Never put the key in browser code, logs or the repository.
 - Change order state only from verified webhooks, never from the redirects. Skip webhooks whose `id` you've already handled.
 - Compute each `token` on your server from its `metadata` and render it into the page.
-- The token signs only `metadata`, so anyone can change the amount in the browser. Check `payment.amount` in the webhook before allocating, and create fixed-price subscriptions from the server instead of with `<pp-subscription>`.
 - Load the hosted script with an exact version. See the [browser SDK page](https://docs.ponchopay.com/sdks/browser/) for which versions are hosted.
 
 ## Development
