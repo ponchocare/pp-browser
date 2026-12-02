@@ -63,16 +63,16 @@ Alternatively, the route can be made non-ssr by exporting [`export const ssr = f
 
 ## Integrating with an AI coding agent
 
-The [PonchoPay API docs](https://ponchocare.github.io/ponchopay-api-docs/) have a prompt to give AI coding agents such as Claude Code, Cursor or GitHub Copilot: see [Integrate with an AI agent](https://ponchocare.github.io/ponchopay-api-docs/getting-started/ai-agents/). The whole of the docs is also in one file for agents: [`llms-full.txt`](https://ponchocare.github.io/ponchopay-api-docs/llms-full.txt).
+The [PonchoPay API docs](https://docs.ponchopay.com/) have a prompt to give AI coding agents such as Claude Code, Cursor or GitHub Copilot: see [Integrate with an AI agent](https://docs.ponchopay.com/getting-started/ai-agents/). The whole of the docs is also in one file for agents: [`llms-full.txt`](https://docs.ponchopay.com/llms-full.txt).
 
 If you're an agent adding this package to an application:
 
-- Read [`llms-full.txt`](https://ponchocare.github.io/ponchopay-api-docs/llms-full.txt) before writing code, especially Payment lifecycle, Authentication and the Webhooks overview.
+- Read [`llms-full.txt`](https://docs.ponchopay.com/llms-full.txt) before writing code, especially Payment lifecycle, Authentication and the Webhooks overview.
 - Build against demo (`https://demo.ponchopay.com/`) with the integration key in an environment variable. Never put the key in browser code, logs or the repository.
 - Change order state only from verified webhooks, never from the redirects. Skip webhooks whose `id` you've already handled.
 - Compute each `token` on your server from its `metadata` and render it into the page.
 - The token signs only `metadata`, so anyone can change the amount in the browser. Check `payment.amount` in the webhook before allocating, and create fixed-price subscriptions from the server instead of with `<pp-subscription>`.
-- Load the hosted script with an exact version. See the [browser SDK page](https://ponchocare.github.io/ponchopay-api-docs/sdks/browser/) for which versions are hosted.
+- Load the hosted script with an exact version. See the [browser SDK page](https://docs.ponchopay.com/sdks/browser/) for which versions are hosted.
 
 ## Development
 
