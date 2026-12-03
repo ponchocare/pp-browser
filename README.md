@@ -61,6 +61,18 @@ When using SvelteKit, the components' import can be pushed to the `onMount` even
 
 Alternatively, the route can be made non-ssr by exporting [`export const ssr = false;`](https://kit.svelte.dev/docs/page-options#ssr) in the `+page.js` file.
 
+## Integrating with an AI coding agent
+
+The [PonchoPay API docs](https://docs.ponchopay.com/) have a prompt to give AI coding agents such as Claude Code, Cursor or GitHub Copilot: see [Integrate with an AI agent](https://docs.ponchopay.com/getting-started/ai-agents/). The whole of the docs is also in one file for agents: [`llms-full.txt`](https://docs.ponchopay.com/llms-full.txt).
+
+If you're an agent adding this package to an application:
+
+- Read [`llms-full.txt`](https://docs.ponchopay.com/llms-full.txt) before writing code, especially Payment lifecycle, Authentication and the Webhooks overview.
+- Build against demo (`https://demo.ponchopay.com/`) with the integration key in an environment variable. Never put the key in browser code, logs or the repository.
+- Change order state only from verified webhooks, never from the redirects. Skip webhooks whose `id` you've already handled.
+- Compute each `token` on your server from its `metadata` and render it into the page.
+- Load the hosted script with an exact version. See the [browser SDK page](https://docs.ponchopay.com/sdks/browser/) for which versions are hosted.
+
 ## Development
 
 ### Linting and formatting

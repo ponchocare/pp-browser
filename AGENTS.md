@@ -2,6 +2,8 @@
 
 Vanilla web components library (no Lit/framework) published as `@ponchopay/pp-browser`. Defines `<pp-payment>` and `<pp-subscription>`, which render a shadow-DOM `<form>` with hidden inputs that POSTs to PonchoPay.
 
+> This file is for working on this package. If you're adding it to an application, read [Integrating with an AI coding agent](README.md#integrating-with-an-ai-coding-agent) in the README and the PonchoPay API docs at https://docs.ponchopay.com/llms-full.txt.
+
 ## Layout
 - `src/PpForm.ts`: shared abstract base. Subclasses (`PpPayment`, `PpSubscription`) only declare the endpoint path, button label and field schema (`src/validation.ts`). `token` is added to every component automatically.
 - `src/index.ts` registers the custom elements (guarded against double registration). Public subpath exports live in `package.json` `exports` and point at `dist/src/*`.
